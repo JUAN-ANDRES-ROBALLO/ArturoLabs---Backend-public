@@ -1,8 +1,7 @@
-"""
-URL configuration for DjangoProject project.
+"""ArturoLabsDjango URL Configuration
 
 The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.1/topics/http/urls/
+    https://docs.djangoproject.com/en/4.1/topics/http/urls/
 Examples:
 Function views
     1. Add an import:  from my_app import views
@@ -16,12 +15,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from .views import *
 
 urlpatterns = [
-       path('admin/', admin.site.urls),
-    path('nacidovivo/', nacido_vivo, name='nacidovivo'),
-    path('form_hc_nino/',form_hc_nino , name='form_hc_nino'),
-
-
+    path('admin/', admin.site.urls),
 ]
