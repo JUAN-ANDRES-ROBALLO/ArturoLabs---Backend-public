@@ -7,9 +7,10 @@ class IngresoninoPost(models.Model):
     apellido = models.CharField(max_length=100)
     sexo = models.CharField(max_length=15)
     fechanacimiendo = models.CharField(max_length=11)
-    CI = models.DecimalField(max_length=20)
+    CI = models.DecimalField(max_digits=20)
     Nacionalidad = models.CharField(max_length=100)
-    TutorCI = models.DecimalField(max_length=20)
+    TutorCI = models.DecimalField(max_digits=20)
+    
 
     def __str__(self):
         return self.CI
