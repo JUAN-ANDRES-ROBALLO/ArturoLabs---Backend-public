@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-4&(!uvbz-+ph1$5-ymcyh#$$o^+6w%4(-!$4_bgd)6*^ot*u2l'
+SECRET_KEY = 'django-insecure-d(nj3iz*81&eya+czxp(b19go=*&b&zzcsgi*kf9=@z_uuz(oi'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -37,6 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    "api",
+    "rest_framework",
 ]
 
 MIDDLEWARE = [
@@ -47,6 +49,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    
+
 ]
 
 ROOT_URLCONF = 'ArturoLabsDjango.urls'
@@ -82,7 +86,7 @@ DATABASES = {
         'HOST': 'db',
         'PORT': 5432,
     }
-}   
+}  
 
 
 # Password validation
