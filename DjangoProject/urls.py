@@ -18,10 +18,22 @@ from django.contrib import admin
 from django.urls import path
 from .views import *
 
+
 urlpatterns = [
-       path('admin/', admin.site.urls),
-    path('nacidovivo/', nacido_vivo, name='nacidovivo'),
-    path('form_hc_nino/',form_hc_nino , name='form_hc_nino'),
-
-
+    path('hcniño/', hcniño_form, name='hcniño_form'),
+    path('generate_hc_nino_xml/', generate_hc_niño_xml, name='generate_hc_nino_xml'),
+    path('recien-nacido/', recien_nacido_form, name='recien_nacido_form'),
+    path('generate_recien_nacido_xml/', generate_recien_nacido_xml, name='generate_recien_nacido_xml'),
+    path('carnet-salud/', carnet_salud_form, name='carnet_salud_form'),
+    path('generate_carnet_salud_xml/', generate_carnet_salud_xml, name='generate_carnet_salud_xml'),
+    path('tutor/', tutor_form, name='tutor_form'),
+    path('generate_tutor_xml/', generate_tutor_xml, name='generate_tutor_xml'),
+    path('alta-niño/', alta_niño_form, name='alta_niño_form'),
+    path('generate_alta_niño_xml/', generate_alta_niño_xml, name='generate_alta_niño_xml'),
+    path('datos-madre/', datos_madre_form, name='datos_madre_form'),
+    path('generate_datos_madre_xml/', generate_datos_madre_xml, name='generate_datos_madre_xml'),
 ]
+
+
+
+
