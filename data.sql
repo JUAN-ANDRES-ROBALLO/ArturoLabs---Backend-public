@@ -25,7 +25,9 @@ CREATE TABLE IF NOT EXISTS Niño (
     Apellido VARCHAR(100) NOT NULL,
     Fec_Nac DATE NOT NULL,
     sexo CHAR(1) NOT NULL,
-    nacionalidad VARCHAR(100) NOT NULL
+    nacionalidad VARCHAR(100) NOT NULL,
+    TutorCI INT NOT NULL
+
 );
 
 -- Tabla Contraseña
@@ -83,13 +85,13 @@ ON CONFLICT (Tutor_CI) DO NOTHING;
 
 ----inserter 5 niños de prueba
 
-INSERT INTO Niño (CI, Nombre, Apellido, Fec_Nac, sexo, nacionalidad)
+INSERT INTO Niño (CI, Nombre, Apellido, Fec_Nac, sexo, nacionalidad, TutorCI)
 VALUES
-  ('52345678', 'Martina', 'Suárez', '2020-04-15', 'F', 'Uruguaya'),
-  ('58912345', 'Benjamín', 'López', '2018-11-07', 'M', 'Uruguaya'),
-  ('61234567', 'Sofía', 'Pereira', '2019-06-21', 'F', 'Uruguaya'),
-  ('63456789', 'Thiago', 'Dias', '2017-02-03', 'M', 'Uruguaya'),
-  ('65478901', 'Isabella', 'Fernández', '2022-09-29', 'F', 'Uruguaya')
+  ('52345678', 'Martina', 'Suárez', '2020-04-15', 'F', 'Uruguaya', '54445667'),
+  ('58912345', 'Benjamín', 'López', '2018-11-07', 'M', 'Uruguaya', '43343343'),
+  ('61234567', 'Sofía', 'Pereira', '2019-06-21', 'F', 'Uruguaya', '789556566'),
+  ('63456789', 'Thiago', 'Dias', '2017-02-03', 'M', 'Uruguaya', '68573993'),
+  ('65478901', 'Isabella', 'Fernández', '2022-09-29', 'F', 'Uruguaya', '5829220')
 ON CONFLICT (CI) DO NOTHING;
 
 
