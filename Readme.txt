@@ -1,6 +1,5 @@
-paso 1: ejecutar en la consola "docker compose build"
-paso 2: ejecutar en la consola "docker compose up (-d)"
+paso 1: ejecutar Docker Desktop
+paso 2: abrir consola (CMD) y moverse a la posicion dentro de la carpeta "ArturoLabs---Backend"
+paso 3: ejecutar en la consola "docker compose build"
+paso 4: ejecutar en la consola "docker compose up "
 
-
-Para testear la base de datos:  docker exec -it arturolabs---backend-db-1 psql -U rooter -d ArturoLabsDB
-docker container ls
