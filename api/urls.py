@@ -8,9 +8,9 @@
  
 # api/urls.py
 from django.urls import path
-from .views import NiñoListCreateAPIView
+from .views import NiñoListCreateAPIView, obtener_nino_por_ci
 
 urlpatterns = [
-    path('nino/', NiñoListCreateAPIView.as_view()),
+    path('nino/', NiñoListCreateAPIView.as_view(), name='nino-list-create'),
+    path('nino/<int:ci>', obtener_nino_por_ci, name='nino-get-by-ci'),
 ]
-
