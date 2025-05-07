@@ -1,6 +1,6 @@
 from django.db import models
 
-
+ 
 class Niño(models.Model):
     CI = models.IntegerField(primary_key=True, db_column='ci')
     Nombre = models.CharField(max_length=100, db_column='nombre')

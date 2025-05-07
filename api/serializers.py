@@ -16,3 +16,4 @@ class NiñoSerializer(serializers.ModelSerializer):
 #    class Meta:
 #        model = IngresoninoPost
 #        fields = '__all__'
+ 
