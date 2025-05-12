@@ -13,7 +13,23 @@ class Niño(models.Model):
     class Meta:
         db_table = 'niño'
 
+class TutorPost(models.Model):
+    CI = models.IntegerField(primary_key=True, db_column='CI')
+    sexo = models.CharField(max_length=1, db_column='sexo')
+    Nombre = models.CharField(max_length=100, db_column='Nombre')
+    Apellido = models.CharField(max_length=100, db_column='Apellido')
+    Email = models.CharField(max_length=100, db_column='email')
+    Telefono = models.CharField(max_length=20, db_column='Telefono')
+    localidad = models.CharField(max_length=100, db_column='Localidad')
+    Calle = models.CharField(max_length=100, db_column='Calle')
+    puerta = models.CharField(max_length=10, db_column='num_puer')
+    Fec_Nac = models.DateField(db_column='fec_nac')
 
+    class Meta:
+        db_table = 'Tutor'
+
+    
+    
 
 
 

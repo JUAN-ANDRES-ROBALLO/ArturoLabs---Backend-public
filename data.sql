@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS Tutor (
     CI INT PRIMARY KEY,
     Nombre VARCHAR(100) NOT NULL,
     Apellido VARCHAR(100) NOT NULL,
+    Nacionalidad VARCHAR(100) NOT NULL,
     Fec_Nac DATE NOT NULL,
     sexo CHAR(1) NOT NULL,
     Calle VARCHAR(100),
@@ -16,6 +17,7 @@ CREATE TABLE IF NOT EXISTS Tutor (
     Localidad VARCHAR(100),
     email VARCHAR(100),
     Telefono VARCHAR(20)
+
 );
 
 -- Tabla Niño
@@ -62,14 +64,14 @@ ALTER TABLE Contraseña
 ADD CONSTRAINT CHK_Contraseña_FecCad CHECK (fec_cad >= fec_set OR fec_cad IS NULL);
 
 ----Insertar 5 tutores de prueba
-INSERT INTO Tutor (CI, Nombre, Apellido, Fec_Nac, sexo, Calle, num_puer, Localidad, email, Telefono)
+INSERT INTO Tutor (CI, Nombre, Apellido, Nacionalidad, Fec_Nac, sexo, Calle, num_puer, Localidad, email, Telefono)
 VALUES
-    ('23481930', 'Luis', 'Suárez', '1980-02-10', 'M', '18 de julio', '1895', 'Montevideo', 'luis.suarez@gmail.com', '099003456'),
-    ('29837465', 'Ana', 'Martínez', '1979-07-22', 'F', 'Bulevar Artigas', '1203', 'Montevideo', 'ana.martinez@gmail.com', '098765432'),
-    ('31248795', 'Carlos', 'Pereira', '1978-11-05', 'M', 'Rivera', '875', 'Salto', 'carlos.Pereira@gmail.com', '091234567'),
-    ('28765432', 'María', 'Pérez', '1984-04-18', 'F', 'Avenida Italia', '456', 'Canelones', 'maria.perez@gmail.com', '092345678'),
-    ('35678921', 'Jorge', 'Fernández', '1976-09-30', 'M', 'General Flores', '1020', 'Maldonado', 'jorge.fernandez@gmail.com', '093456789')
-ON CONFLICT (CI) DO NOTHING;  
+    ('23481930', 'Luis', 'Suárez', 'Uruguaya', '1980-02-10', 'M', '18 de julio', '1895', 'Montevideo', 'luis.suarez@gmail.com', '099003456'),
+    ('29837465', 'Ana', 'Martínez', 'Uruguaya', '1979-07-22', 'F', 'Bulevar Artigas', '1203', 'Montevideo', 'ana.martinez@gmail.com', '098765432'),
+    ('31248795', 'Carlos', 'Pereira', 'Uruguaya', '1978-11-05', 'M', 'Rivera', '875', 'Salto', 'carlos.Pereira@gmail.com', '091234567'),
+    ('28765432', 'María', 'Pérez', 'Uruguaya', '1984-04-18', 'F', 'Avenida Italia', '456', 'Canelones', 'maria.perez@gmail.com', '092345678'),
+    ('35678921', 'Jorge', 'Fernández', 'Uruguaya', '1976-09-30', 'M', 'General Flores', '1020', 'Maldonado', 'jorge.fernandez@gmail.com', '093456789')
+ON CONFLICT (CI) DO NOTHING;
 
 
 ---Asignar contraseñas
