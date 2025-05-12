@@ -9,6 +9,7 @@ class Niño(models.Model):
     sexo = models.CharField(max_length=1, db_column='sexo')
     nacionalidad = models.CharField(max_length=100, db_column='nacionalidad')
     TutorCI = models.IntegerField(db_column='tutorci')
+    TutorDosCI = models.IntegerField(db_column='tutordosci', null=True, blank=True)
 
     class Meta:
         db_table = 'niño'
@@ -27,6 +28,9 @@ class TutorPost(models.Model):
 
     class Meta:
         db_table = 'Tutor'
+
+
+
 
     
     

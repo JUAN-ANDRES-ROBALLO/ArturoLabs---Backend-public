@@ -28,8 +28,11 @@ CREATE TABLE IF NOT EXISTS Niño (
     Fec_Nac DATE NOT NULL,
     sexo CHAR(1) NOT NULL,
     nacionalidad VARCHAR(100) NOT NULL,
-    TutorCI INT NOT NULL
+    TutorCI INT NOT NULL,
+    TutorDosCI INT,
 
+    FOREIGN KEY (TutorCI) REFERENCES Tutor(CI),
+    FOREIGN KEY (TutorDosCI) REFERENCES Tutor(CI)
 );
 
 -- Tabla Contraseña
@@ -42,13 +45,7 @@ CREATE TABLE IF NOT EXISTS Contraseña (
 );
 
 -- Tabla Responsable (Tabla de unión para la relación N:M entre Tutor y Niño)
-CREATE TABLE IF NOT EXISTS Responsable (
-    Tutor_CI INT NOT NULL,
-    Niño_CI INT NOT NULL,
-    PRIMARY KEY (Tutor_CI, Niño_CI),
-    FOREIGN KEY (Tutor_CI) REFERENCES Tutor(CI) ON DELETE CASCADE,
-    FOREIGN KEY (Niño_CI) REFERENCES Niño(CI) ON DELETE CASCADE
-);
+
 
 -- Constraints CHECK para fechas razonables (ejemplo básico)
 ALTER TABLE Tutor
@@ -87,22 +84,13 @@ ON CONFLICT (Tutor_CI) DO NOTHING;
 
 ----inserter 5 niños de prueba
 
-INSERT INTO Niño (CI, Nombre, Apellido, Fec_Nac, sexo, nacionalidad, TutorCI)
+INSERT INTO Niño (CI, Nombre, Apellido, Fec_Nac, sexo, nacionalidad, TutorCI, TutorDosCI)
 VALUES
-  ('52345678', 'Martina', 'Suárez', '2020-04-15', 'F', 'Uruguaya', '54445667'),
-  ('58912345', 'Benjamín', 'López', '2018-11-07', 'M', 'Uruguaya', '43343343'),
-  ('61234567', 'Sofía', 'Pereira', '2019-06-21', 'F', 'Uruguaya', '789556566'),
-  ('63456789', 'Thiago', 'Dias', '2017-02-03', 'M', 'Uruguaya', '68573993'),
-  ('65478901', 'Isabella', 'Fernández', '2022-09-29', 'F', 'Uruguaya', '5829220')
+  ('52345678', 'Martina', 'Suárez', '2020-04-15', 'F', 'Uruguaya', 23481930, 29837465),
+  ('58912345', 'Benjamín', 'López', '2018-11-07', 'M', 'Uruguaya', 31248795, NULL),
+  ('61234567', 'Sofía', 'Pereira', '2019-06-21', 'F', 'Uruguaya', 29837465, 35678921),
+  ('63456789', 'Thiago', 'Dias', '2017-02-03', 'M', 'Uruguaya', 28765432, NULL),
+  ('65478901', 'Isabella', 'Fernández', '2022-09-29', 'F', 'Uruguaya', 35678921, 31248795)
 ON CONFLICT (CI) DO NOTHING;
 
-
----Anexar tutores con niños
-INSERT INTO Responsable (Tutor_CI, Niño_CI)
-VALUES
-  ('23481930', '52345678'),
-  ('29837465', '58912345'),
-  ('31248795', '61234567'),
-  ('28765432', '63456789'),
-  ('35678921', '65478901');
 
