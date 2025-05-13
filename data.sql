@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS Niño (
     sexo CHAR(1) NOT NULL,
     nacionalidad VARCHAR(100) NOT NULL,
     TutorCI INT NOT NULL,
-    TutorDosCI INT,
+    tutordosci INT NULL,
 
     FOREIGN KEY (TutorCI) REFERENCES Tutor(CI),
     FOREIGN KEY (TutorDosCI) REFERENCES Tutor(CI)

@@ -1,16 +1,4 @@
-#from django.shortcuts import render
-#from rest_framework import generics
-#from .models import IngresoninoPost
-#from .serializers import IngresoninoPostSerializer
 
-#viewset del ingresoniño
-#class IngresoninoPostCreate(generics.ListCreateAPIView):
-#    queryset = IngresoninoPost.objects.all()
-#    serializer_class = IngresoninoPostSerializer
-
-# Create your views here.
-
- 
 from rest_framework import generics
 from .models import *
 from .serializers import *
@@ -24,7 +12,7 @@ class NiñoListCreateAPIView(generics.ListCreateAPIView):
 
 @api_view(['GET'])
 def obtener_nino_por_ci(request, ci):
-    nino = get_object_or_404(Niño, CI=ci)
+    nino = get_object_or_404(Niño, ci=ci)
     serializer = NiñoSerializer(nino)
     return Response(serializer.data)
 
@@ -34,8 +22,14 @@ class TutorPostListCreateAPIView(generics.ListCreateAPIView):
     serializer_class = TutorPostSerializer
 
 
+    def create(self, request, *args, **kwargs):
+        print("Datos recibidos:", request.data)  # DEBUG
+        return super().create(request, *args, **kwargs)
+
+
 @api_view(['GET'])
 def obtener_tutor_por_ci(request, ci):
     tutor = get_object_or_404(TutorPost, CI=ci)
     serializer = TutorPostSerializer(tutor)
     return Response(serializer.data)
+
