@@ -53,10 +53,10 @@ ADD CONSTRAINT CHK_Tutor_FecNac CHECK (Fec_Nac <= CURRENT_DATE);
 ALTER TABLE Niño
 ADD CONSTRAINT CHK_Niño_FecNac CHECK (Fec_Nac <= CURRENT_DATE);
 
-ALTER TABLE Contraseña
+ALTER TABLE autenticacion
 ADD CONSTRAINT CHK_Contraseña_FecSet CHECK (fec_set <= CURRENT_TIMESTAMP);
 
-ALTER TABLE Contraseña
+ALTER TABLE autenticacion
 ADD CONSTRAINT CHK_Contraseña_FecCad CHECK (fec_cad >= fec_set OR fec_cad IS NULL);
 
 ----Insertar 5 tutores de prueba
@@ -71,7 +71,7 @@ ON CONFLICT (CI) DO NOTHING;
 
 
 ---Asignar contraseñas
-INSERT INTO Contraseña (Tutor_CI, Pass, fec_set, fec_cad)
+INSERT INTO autenticacion (Tutor_CI, Pass, fec_set, fec_cad)
 VALUES
     ('23481930', 'LUIS1', '2025-04-29', '2026-04-29'),
     ('29837465', 'Ana23', '2025-01-01', '2025-06-15'),
