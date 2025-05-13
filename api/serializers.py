@@ -10,3 +10,8 @@ class TutorPostSerializer(serializers.ModelSerializer):
     class Meta:
         model = TutorPost
         fields = '__all__'
+
+class AutenticacionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Autenticacion
+        fields = '__all__'

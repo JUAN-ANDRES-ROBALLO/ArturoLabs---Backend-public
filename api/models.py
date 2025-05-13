@@ -33,6 +33,17 @@ class TutorPost(models.Model):
         db_table = 'tutor' 
 
 
+class Autenticacion(models.models):
+    tutorci = models.IntegerField(primary_key=True, db_column='tutor_CI')
+    password = models.CharField(max_length=100, db_column='pass')
+    fec_set = models.DateField(db_column='fec_set')
+    fec_cad = models.DateField(db_column='fec_cad')
+
+    class Meta:
+        db_table = 'autenticacion' 
+
+
+
 
 
 

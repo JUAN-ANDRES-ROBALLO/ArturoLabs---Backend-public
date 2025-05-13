@@ -35,12 +35,11 @@ CREATE TABLE IF NOT EXISTS Niño (
     FOREIGN KEY (TutorDosCI) REFERENCES Tutor(CI)
 );
 
--- Tabla Contraseña
-CREATE TABLE IF NOT EXISTS Contraseña (
+CREATE TABLE IF NOT EXISTS autenticacion (
     Tutor_CI INT PRIMARY KEY,
     pass VARCHAR(255) NOT NULL,
-    fec_set DATE NOT NULL,
-    fec_cad DATE,
+    fec_set DATE DEFAULT CURRENT_DATE,
+    fec_cad DATE DEFAULT (CURRENT_DATE + INTERVAL '5 years'),
     FOREIGN KEY (Tutor_CI) REFERENCES Tutor(CI)
 );
 
