@@ -26,10 +26,20 @@ class TutorPostListCreateAPIView(generics.ListCreateAPIView):
         print("Datos recibidos:", request.data)  # DEBUG
         return super().create(request, *args, **kwargs)
 
-
 @api_view(['GET'])
 def obtener_tutor_por_ci(request, ci):
     tutor = get_object_or_404(TutorPost, CI=ci)
     serializer = TutorPostSerializer(tutor)
+    return Response(serializer.data)
+
+
+class AutenticacionAPIView(generics.ListCreateAPIView):
+    queryset = Autenticacion.objects.all()
+    serializer_class = AutenticacionSerializer
+
+@api_view(['GET'])
+def obtener_autenticacion_por_ci(request, ci):
+    autenticacion = get_object_or_404(Autenticacion, tutorci=ci)
+    serializer = AutenticacionSerializer(autenticacion)
     return Response(serializer.data)
 
