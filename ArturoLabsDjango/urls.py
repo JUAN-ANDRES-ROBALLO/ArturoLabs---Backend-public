@@ -15,13 +15,18 @@ Including another URLconf
 """
 #from django.contrib import admin
 from django.urls import path, include
+from Parseos import views
 
+urlpatterns = [
+    path('api/parse-xml/', views.parse_xml),
+]
 
 
 
 urlpatterns = [
     #path('admin/', admin.site.urls),
-    path('api/',include("api.urls"))
+    path('api/',include("api.urls")),
+    path('api/parse-xml/', views.parse_xml),
 
 
 ]
