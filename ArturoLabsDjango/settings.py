@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     "api",
     "rest_framework",
+    "Parseos",
 ]
 
 MIDDLEWARE = [
@@ -73,7 +74,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'ArturoLabsDjango.wsgi.application'
 
-
+ 
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
 
