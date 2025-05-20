@@ -17,18 +17,21 @@ class Niño(models.Model):
 
 
 
-class TutorPost(models.Model):
+class Tutor(models.Model):
     CI = models.IntegerField(primary_key=True, db_column='ci')
     sexo = models.CharField(max_length=1, db_column='sexo')
     Nombre = models.CharField(max_length=100, db_column='nombre')
     Apellido = models.CharField(max_length=100, db_column='apellido')
-    Email = models.EmailField(max_length=100, db_column='email')  
+    email = models.EmailField(max_length=100, db_column='email')  
     Telefono = models.CharField(max_length=20, db_column='telefono')
     localidad = models.CharField(max_length=100, db_column='localidad')
     Calle = models.CharField(max_length=100, db_column='calle')
     puerta = models.CharField(max_length=10, db_column='num_puer')
     Fec_Nac = models.DateField(db_column='fec_nac')
     nacionalidad = models.CharField(max_length=100, db_column='nacionalidad')
+    codigo_2fa = models.CharField(max_length=6, blank=True, null=True)
+    verificado = models.BooleanField(default=False)
+
 
     class Meta:
         db_table = 'tutor' 

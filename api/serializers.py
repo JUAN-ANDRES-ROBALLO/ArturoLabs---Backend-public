@@ -9,7 +9,7 @@ class NiñoSerializer(serializers.ModelSerializer):
 
 class TutorPostSerializer(serializers.ModelSerializer):
     class Meta:
-        model = TutorPost
+        model = Tutor
         fields = '__all__'
 
 

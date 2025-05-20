@@ -17,7 +17,9 @@ CREATE TABLE IF NOT EXISTS Tutor (
     Localidad VARCHAR(100),
     email VARCHAR(100),
     Telefono VARCHAR(20),
-    OAuth BOOLEAN
+    OAuth BOOLEAN,
+    codigo_2fa VARCHAR(100),
+    verificado BOOLEAN DEFAULT FALSE
 
 );
 

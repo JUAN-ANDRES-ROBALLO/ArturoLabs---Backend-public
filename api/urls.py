@@ -3,6 +3,7 @@ from django.urls import path
 from .views import NiñoListCreateAPIView, obtener_nino_por_ci
 from .views import TutorPostListCreateAPIView, obtener_tutor_por_ci
 from .views import AutenticacionAPIView, obtener_autenticacion_por_ci
+from .views import TutorPostListCreateAPIView, verificar_codigo_2fa
 
 
 urlpatterns = [
@@ -14,6 +15,8 @@ urlpatterns = [
 
     path('autenticacion/', AutenticacionAPIView.as_view(), name='autenticacion-list-create'),
     path('autenticacion/<int:ci>/', obtener_autenticacion_por_ci, name='autenticacion-get-by-ci'),
-    
+
+    path('tutor/', TutorPostListCreateAPIView.as_view(), name='tutor'),
+    path('tutor/verify/', verificar_codigo_2fa, name='verificar_codigo_2fa'),
 
 ]
