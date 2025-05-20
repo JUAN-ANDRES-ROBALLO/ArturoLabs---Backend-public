@@ -6,10 +6,14 @@ class NiñoSerializer(serializers.ModelSerializer):
         model = Niño
         fields = '__all__'
 
+
 class TutorPostSerializer(serializers.ModelSerializer):
     class Meta:
-        model = TutorPost
+        model = Tutor
         fields = '__all__'
+
+
+
 
 class AutenticacionSerializer(serializers.ModelSerializer):
     class Meta:

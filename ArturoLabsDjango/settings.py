@@ -136,3 +136,11 @@ INSTALLED_APPS += ['corsheaders']
 MIDDLEWARE.insert(0, 'corsheaders.middleware.CorsMiddleware')
 CORS_ALLOW_ALL_ORIGINS = True  # solo para desarrollo
 
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_HOST_USER = 'arturotests2@gmail.com'
+EMAIL_HOST_PASSWORD = 'xxjm lbxv zgyk abjn'
+EMAIL_USE_TLS = True
+DEFAULT_FROM_EMAIL = 'no-reply@tu-proyecto.com'
