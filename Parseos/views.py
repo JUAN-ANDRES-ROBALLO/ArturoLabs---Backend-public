@@ -36,7 +36,7 @@ def generate_xml(request):
         response['Content-Disposition'] = 'attachment; filename="hc_nino.xml"'
         return response
     else:
-        return HttpResponse("Only POST method is supported.", status=405)
+        return HttpResponse("Only ", status=405)
 
 
     ###############
