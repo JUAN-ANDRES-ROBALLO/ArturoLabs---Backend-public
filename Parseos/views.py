@@ -37,3 +37,6 @@ def generate_xml(request):
         return response
     else:
         return HttpResponse("Only POST method is supported.", status=405)
+
+
+    ###############
