@@ -103,7 +103,7 @@ class GenerateXMLView(APIView):
         os.makedirs(output_dir, exist_ok=True)
 
         timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
-        file_name = f"{root_tag.lower()}_" + data.get('ci', 'unknown') + f".xml"
+        file_name = f"{root_tag.lower()}_" + data.get('ci', 'unknown') + f"_{timestamp}.xml"
         file_path = os.path.join(output_dir, file_name)
 
         with open(file_path, "wb") as f:
