@@ -20,6 +20,14 @@ from Parseos import views
 urlpatterns = [
     #path('admin/', admin.site.urls),
     path('api/',include("api.urls")),
+    path('', include('Parseos.urls')),
+
+
+]
+
+'''
+    #%%
+    
     path('api/parse-xml/', views.parse_xml),
     path('api/generate-consultas-vacunas-xml/', views.generate_consultas_vacunas_xml),
     path('api/generate-form-consulta-xml/', views.generate_form_consulta_xml),
@@ -30,6 +38,6 @@ urlpatterns = [
     path('api/generate-form-tutor-xml/', views.generate_form_tutor_xml),
     path('api/generate-portal-tutor-xml/', views.generate_portal_tutor_xml),
     path('api/generate-verificar-2fa-xml/', views.generate_verificar_2fa_xml),
-
-
-]
+    
+    #%%
+'''
