@@ -39,7 +39,7 @@ class Tutor(models.Model):
 
 class Autenticacion(models.Model):
     tutorci = models.IntegerField(primary_key=True, db_column='tutor_ci')
-    password = models.CharField(max_length=100, db_column='pass')
+    password = models.CharField(max_length=100, db_column='contrasenia')
     
 
     class Meta:
