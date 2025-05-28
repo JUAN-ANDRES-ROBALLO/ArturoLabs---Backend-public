@@ -9,6 +9,11 @@ from django.core.mail import send_mail
 from django.utils.crypto import get_random_string
 from .models import Tutor
 from .serializers import TutorPostSerializer
+from .models import Autenticacion 
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+import json
 
 
 
@@ -95,3 +100,23 @@ def obtener_autenticacion_por_ci(request, ci):
     serializer = AutenticacionSerializer(autenticacion)
     return Response(serializer.data)
 
+
+@csrf_exempt
+@require_POST
+def login_tutor(request):
+    try:
+        data = json.loads(request.body)
+        ci = data.get('ci')
+        password = data.get('password')
+
+        if not ci or not password:
+            return JsonResponse({'error': 'Cédula y contraseña requeridas'}, status=400)
+
+        auth = Autenticacion.objects.filter(tutorci=ci, password=password).first()
+
+        if auth:
+            return JsonResponse({'success': True, 'message': 'Inicio de sesión exitoso'})
+        else:
+            return JsonResponse({'success': False, 'message': 'Cédula o contraseña incorrecta'}, status=401)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)

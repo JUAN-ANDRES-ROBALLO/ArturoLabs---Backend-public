@@ -4,6 +4,7 @@ from .views import NiñoListCreateAPIView, obtener_nino_por_ci
 from .views import TutorPostListCreateAPIView, obtener_tutor_por_ci
 from .views import AutenticacionAPIView, obtener_autenticacion_por_ci
 from .views import TutorPostListCreateAPIView, verificar_codigo_2fa
+from .views import login_tutor
 
 
 urlpatterns = [
@@ -18,5 +19,7 @@ urlpatterns = [
 
     path('tutor/', TutorPostListCreateAPIView.as_view(), name='tutor'),
     path('tutor/verify/', verificar_codigo_2fa, name='verificar_codigo_2fa'),
+
+    path('login/', login_tutor, name='login_tutor'),
 
 ]

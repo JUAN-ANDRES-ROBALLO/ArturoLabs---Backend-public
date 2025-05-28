@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS Niño (
 
 CREATE TABLE IF NOT EXISTS autenticacion (
     Tutor_CI INT PRIMARY KEY,
-    pass VARCHAR(255) NOT NULL,
+    Contrasenia VARCHAR(255) NOT NULL,
     fec_set DATE DEFAULT CURRENT_DATE,
     fec_cad DATE DEFAULT (CURRENT_DATE + INTERVAL '5 years'),
     FOREIGN KEY (Tutor_CI) REFERENCES Tutor(CI)
@@ -74,7 +74,7 @@ ON CONFLICT (CI) DO NOTHING;
 
 
 ---Asignar contraseñas
-INSERT INTO autenticacion (Tutor_CI, Pass, fec_set, fec_cad)
+INSERT INTO autenticacion (Tutor_CI, Contrasenia, fec_set, fec_cad)
 VALUES
     ('23481930', 'LUIS1', '2025-04-29', '2026-04-29'),
     ('29837465', 'Ana23', '2025-01-01', '2025-06-15'),
