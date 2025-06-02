@@ -24,20 +24,3 @@ urlpatterns = [
 
 
 ]
-
-'''
-    #%%
-    
-    path('api/parse-xml/', views.parse_xml),
-    path('api/generate-consultas-vacunas-xml/', views.generate_consultas_vacunas_xml),
-    path('api/generate-form-consulta-xml/', views.generate_form_consulta_xml),
-    path('api/generate-form-datos-xml/', views.generate_form_datos_xml),
-    path('api/generate-form-datos-nino-xml/', views.generate_form_datos_nino_xml),
-    path('api/generate-form-madre-xml/', views.generate_form_madre_xml),
-    path('api/generate-form-nino-xml/', views.generate_form_nino_xml),
-    path('api/generate-form-tutor-xml/', views.generate_form_tutor_xml),
-    path('api/generate-portal-tutor-xml/', views.generate_portal_tutor_xml),
-    path('api/generate-verificar-2fa-xml/', views.generate_verificar_2fa_xml),
-    
-    #%%
-'''

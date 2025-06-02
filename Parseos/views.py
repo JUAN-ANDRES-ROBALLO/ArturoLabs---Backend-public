@@ -112,7 +112,7 @@ class GenerateXMLView(APIView):
         return Response({"message": "XML guardado", "file": file_name})
 
 
-class ParseXMLView(APIView):
+class borradorParseXMLView(APIView):
     def post(self, request):
         try:
             root = ET.fromstring(request.body)
@@ -125,3 +125,51 @@ class ParseXMLView(APIView):
 
         except ET.ParseError as e:
             return Response({"error": f"Invalid XML: {str(e)}"}, status=status.HTTP_400_BAD_REQUEST)
+        
+    
+class LeerDatosMadre(APIView):
+    def post(self, request):
+        print("Datos recibidos:", request.data)
+        ci = request.data.get('ci')
+        if not ci:
+            return Response({"error": "No se proporcionó la cédula"}, status=status.HTTP_400_BAD_REQUEST)
+
+        carpeta_tests = os.path.join(os.path.dirname(__file__), 'tests')
+        archivo_xml = None
+
+        for nombre_archivo in os.listdir(carpeta_tests):
+            if ci in nombre_archivo and nombre_archivo.endswith('.xml'):
+                archivo_xml = os.path.join(carpeta_tests, nombre_archivo)
+                break
+
+        if not archivo_xml:
+            return Response({"error": "Archivo XML no encontrado para esa cédula"}, status=status.HTTP_404_NOT_FOUND)
+
+        try:
+            tree = ET.parse(archivo_xml)
+            root = tree.getroot()
+            ns = {'hl7': 'urn:hl7-org:v3'}
+
+            def buscar_valor(xpath):
+                elem = root.find(xpath, ns)
+                if elem is not None:
+                    return elem.attrib.get('displayName') or elem.attrib.get('value') or elem.text
+                return None
+
+            data = {
+                "nro_controles_prenatales": buscar_valor('.//hl7:section//hl7:observation[hl7:code[@displayName="Número de controles prenatales"]]/hl7:value'),
+                "ets_resultado": buscar_valor('.//hl7:section//hl7:observation[hl7:code[@displayName="Resultado enfermedades de transmisión sexual"]]/hl7:value'),
+                "ets_tratamiento": buscar_valor('.//hl7:section//hl7:observation[hl7:code[@displayName="Tratamiento enfermedades de transmisión sexual"]]/hl7:value'),
+                "tipo_parto": buscar_valor('.//hl7:section//hl7:observation[hl7:code[@displayName="Tipo de parto"]]/hl7:value'),
+                "tipo_parte": buscar_valor('.//hl7:section//hl7:observation[hl7:code[@displayName="Tipo de parte"]]/hl7:value'),
+                "acomp_nombre": buscar_valor('.//hl7:participant[hl7:functionCode[@displayName="Acompañante"]]/hl7:associatedEntity/hl7:associatedPerson/hl7:name/hl7:given'),
+                "acomp_apellido": buscar_valor('.//hl7:participant[hl7:functionCode[@displayName="Acompañante"]]/hl7:associatedEntity/hl7:associatedPerson/hl7:name/hl7:family'),
+                "edad_gestacional": buscar_valor('.//hl7:section//hl7:observation[hl7:code[@displayName="Edad gestacional"]]/hl7:value'),
+                "peso_al_nacer": buscar_valor('.//hl7:section//hl7:observation[hl7:code[@displayName="Peso al nacer"]]/hl7:value'),
+            }
+
+            return Response(data)
+
+        except ET.ParseError as e:
+            return Response({"error": f"XML inválido: {str(e)}"}, status=status.HTTP_400_BAD_REQUEST)
+        
