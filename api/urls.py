@@ -5,7 +5,7 @@ from .views import TutorPostListCreateAPIView, obtener_tutor_por_ci
 from .views import AutenticacionAPIView, obtener_autenticacion_por_ci
 from .views import TutorPostListCreateAPIView, verificar_codigo_2fa
 from .views import login_tutor
-
+from .views import ControlByCIView
 
 urlpatterns = [
     path('nino/', NiñoListCreateAPIView.as_view(), name='nino-list-create'),
@@ -21,5 +21,8 @@ urlpatterns = [
     path('tutor/verify/', verificar_codigo_2fa, name='verificar_codigo_2fa'),
 
     path('login/', login_tutor, name='login_tutor'),
+    
+    path('control/<int:ci>/', ControlByCIView.as_view(), name='control_by_ci'),
+
 
 ]

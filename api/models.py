@@ -47,8 +47,24 @@ class Autenticacion(models.Model):
 
 
 
+class Control(models.Model):
+    ci = models.IntegerField(db_column='ci',primary_key=True)
+    fecha = models.DateField(db_column='fecha')
+    edad = models.SmallIntegerField(db_column='edad')
+    peso = models.DecimalField(max_digits=4, decimal_places=1, db_column='peso')
+    talla = models.DecimalField(max_digits=4, decimal_places=1, db_column='talla')
+    pc = models.BooleanField(default=False, db_column='pc')
+    ppl = models.BooleanField(default=False, db_column='ppl')
+    complemento = models.BooleanField(default=False, db_column='complemento')
+    hierro = models.BooleanField(default=False, db_column='hierro')
+    vitamina_d = models.BooleanField(default=False, db_column='vitamina_d')
+    circunferencia_cintura = models.DecimalField(max_digits=4, decimal_places=1, null=True, blank=True, db_column='cc')
+    pas = models.SmallIntegerField(null=True, blank=True, db_column='pas')
+    pad = models.SmallIntegerField(null=True, blank=True, db_column='pad')
 
-
+    class Meta:
+        db_table = 'control'
+        unique_together = (('ci', 'fecha'),)
 
 
 
