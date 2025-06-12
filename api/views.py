@@ -195,4 +195,60 @@ class ControlByCIView(APIView):
         except Exception as e:
             return Response({"message": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 			
+class EstaturaByCIView(APIView):
+    def get(self, request, ci, format=None):
+        try:
+            controls = Control.objects.filter(ci=ci).order_by('fecha')
+            if not controls.exists():
+                return Response({"message": "No data found for the given CI."}, status=status.HTTP_404_NOT_FOUND)
+
+            serializer = ControlSerializer(controls, many=True)
+
+            edades = []
+            estaturas = []
+
+            for control in controls:
+                try:
+                    edades.append(int(control.edad))
+                except ValueError:
+                    edades.append(0)
+
+                try:
+                    talla_cm = float(control.talla) if control.talla is not None else 0.0
+                    estaturas.append(talla_cm)
+                except (ValueError, TypeError):
+                    estaturas.append(None)
+
+            valid_data = [(e, t) for e, t in zip(edades, estaturas) if e is not None and t is not None]
+            if not valid_data:
+                return Response({"message": "No valid data for plotting Estatura/Edad."}, status=status.HTTP_200_OK)
+
+            edades_plot, estaturas_plot = zip(*valid_data)
+
+            plt.figure(figsize=(10, 6))
+            plt.plot(edades_plot, estaturas_plot, marker='o', linestyle='-', color='blue', label='Estatura real')
+
+            plt.title(f'Estatura vs. Edad para CI: {ci}')
+            plt.xlabel('Edad (años)')
+            plt.ylabel('Estatura (cm)')
+            plt.grid(True)
+            plt.legend()
+            plt.tight_layout()
+
+            buffer = io.BytesIO()
+            plt.savefig(buffer, format='jpg')
+            buffer.seek(0)
+            plt.close()
+
+            image_base64 = base64.b64encode(buffer.getvalue()).decode('utf-8')
+
+            return Response({
+                "data": serializer.data,
+                "talla_edad_graph": f"data:image/jpeg;base64,{image_base64}"
+            }, status=status.HTTP_200_OK)
+
+        except Control.DoesNotExist:
+            return Response({"message": "Control not found."}, status=status.HTTP_404_NOT_FOUND)
+        except Exception as e:
+            return Response({"message": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
