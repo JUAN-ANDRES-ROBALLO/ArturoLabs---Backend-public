@@ -38,12 +38,27 @@ class Tutor(models.Model):
 
 
 class Autenticacion(models.Model):
-    tutorci = models.IntegerField(primary_key=True, db_column='tutor_ci')
+    id = models.AutoField(primary_key=True)  # Nuevo campo obligatorio para JWT
+    tutorci = models.IntegerField(unique=True, db_column='tutor_ci')  # Ya no es primary_key
     password = models.CharField(max_length=100, db_column='contrasenia')
     
+    # Métodos mínimos necesarios para que funcione con JWT
+    def __str__(self):
+        return str(self.tutorci)
+
+    @property
+    def is_authenticated(self):
+        return True
+
+    @property
+    def is_active(self):
+        return True
+
+    def get_user_id(self):
+        return self.tutorci
 
     class Meta:
-        db_table = 'autenticacion' 
+        db_table = 'autenticacion'
 
 
 

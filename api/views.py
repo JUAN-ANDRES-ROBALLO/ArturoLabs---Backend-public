@@ -3,8 +3,11 @@ from rest_framework import generics
 from .models import *
 from .serializers import *
 from rest_framework.response import Response
-from rest_framework.decorators import api_view
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.decorators import api_view, permission_classes
 from rest_framework.views import APIView
+from rest_framework import status
+from rest_framework_simplejwt.tokens import RefreshToken
 from django.shortcuts import get_object_or_404
 from django.core.mail import send_mail
 from django.utils.crypto import get_random_string
@@ -14,6 +17,7 @@ from .models import Autenticacion
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
+from django.db.models import Q
 import json
 import matplotlib.pyplot as plt
 import io
@@ -195,4 +199,46 @@ class ControlByCIView(APIView):
         except Exception as e:
             return Response({"message": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 			
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def hijos_del_tutor(request):
+    try:
+        # Asumimos que hiciste login con CI como username
+        tutor_ci = int(request.user.username)
+
+        # Buscar niños donde el tutor coincida como TutorCI o TutorDosCI
+        hijos = Niño.objects.filter(Q(tutorci=tutor_ci) | Q(tutordosci=tutor_ci))
+
+        serializer = NiñoSerializer(hijos, many=True)
+        return Response(serializer.data)
+    except Exception as e:
+        return Response({"error": str(e)}, status=400)
+    
+
+class CustomLoginWithJWTView(APIView):
+    def post(self, request):
+        ci = request.data.get("ci")
+        password = request.data.get("password")
+
+        try:
+            user = Autenticacion.objects.get(tutorci=ci)
+
+            if user.password != password:
+                return Response({"message": "Contraseña incorrecta"}, status=status.HTTP_401_UNAUTHORIZED)
+
+            # Crear tokens usando for_user
+            refresh = RefreshToken.for_user(user)
+            refresh["ci"] = user.tutorci  # extra info opcional
+
+            return Response({
+                "access": str(refresh.access_token),
+                "refresh": str(refresh),
+                "message": "Login exitoso"
+            })
+
+        except Autenticacion.DoesNotExist:
+            return Response({"message": "CI no encontrado"}, status=status.HTTP_404_NOT_FOUND)
+
+
 
