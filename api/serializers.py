@@ -1,9 +1,9 @@
 from rest_framework import serializers
 from .models import *
 
-class NiñoSerializer(serializers.ModelSerializer):
+class NinoSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Niño
+        model = Nino
         fields = '__all__'
 
 

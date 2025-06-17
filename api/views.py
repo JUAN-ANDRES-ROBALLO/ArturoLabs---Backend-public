@@ -24,14 +24,14 @@ import io
 import base64
 
 
-class NiñoListCreateAPIView(generics.ListCreateAPIView):
-    queryset = Niño.objects.all()
-    serializer_class = NiñoSerializer
+class NinoListCreateAPIView(generics.ListCreateAPIView):
+    queryset = Nino.objects.all()
+    serializer_class = NinoSerializer
 
 @api_view(['GET'])
 def obtener_nino_por_ci(request, ci):
-    nino = get_object_or_404(Niño, ci=ci)
-    serializer = NiñoSerializer(nino)
+    nino = get_object_or_404(Nino, ci=ci)
+    serializer = NinoSerializer(nino)
     return Response(serializer.data)
 
 
@@ -200,20 +200,20 @@ class ControlByCIView(APIView):
             return Response({"message": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 			
 
+
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def hijos_del_tutor(request):
-    try:
-        # Asumimos que hiciste login con CI como username
-        tutor_ci = int(request.user.username)
+    tutor_ci = request.user.tutorci
 
-        # Buscar niños donde el tutor coincida como TutorCI o TutorDosCI
-        hijos = Niño.objects.filter(Q(tutorci=tutor_ci) | Q(tutordosci=tutor_ci))
+    hijos = Nino.objects.filter(Q(tutorci=tutor_ci) | Q(tutordosci=tutor_ci))
+    data = [{
+        "full_name": f"{h.nombre} {h.apellido}",
+        "ci": h.ci,
+        "edad": h.edad,
+    } for h in hijos]
 
-        serializer = NiñoSerializer(hijos, many=True)
-        return Response(serializer.data)
-    except Exception as e:
-        return Response({"error": str(e)}, status=400)
+    return Response(data)
     
 
 class CustomLoginWithJWTView(APIView):

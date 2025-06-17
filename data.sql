@@ -2,10 +2,9 @@
 
   
 -- Usar la base de datos CN
-\c ArturoLabsDB
 
 -- Tabla Tutor
-CREATE TABLE IF NOT EXISTS Tutor (
+CREATE TABLE IF NOT EXISTS tutor (
     CI INT PRIMARY KEY,
     Nombre VARCHAR(100) NOT NULL,
     Apellido VARCHAR(100) NOT NULL,
@@ -23,8 +22,8 @@ CREATE TABLE IF NOT EXISTS Tutor (
 
 );
 
--- Tabla Niño
-CREATE TABLE IF NOT EXISTS Niño (
+-- Tabla nino
+CREATE TABLE IF NOT EXISTS nino (
     CI INT PRIMARY KEY,
     Nombre VARCHAR(100) NOT NULL,
     Apellido VARCHAR(100) NOT NULL,
@@ -32,11 +31,35 @@ CREATE TABLE IF NOT EXISTS Niño (
     sexo CHAR(1) NOT NULL,
     nacionalidad VARCHAR(100) NOT NULL,
     TutorCI INT NOT NULL,
-    tutordosci INT NULL,
-
+    TutorDosCI INT NULL,
+    edad INT,
     FOREIGN KEY (TutorCI) REFERENCES Tutor(CI),
     FOREIGN KEY (TutorDosCI) REFERENCES Tutor(CI)
 );
+
+
+
+
+---------------------------------------------------------------------------------trigger
+-- Función para actualizar edad antes de INSERT o UPDATE
+CREATE OR REPLACE FUNCTION actualizar_edad() RETURNS trigger AS $$
+BEGIN
+  NEW.edad := EXTRACT(YEAR FROM age(current_date, NEW.Fec_Nac));
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Trigger que llama a la función antes de insertar o actualizar en nino
+CREATE TRIGGER trg_actualizar_edad
+BEFORE INSERT OR UPDATE ON nino
+FOR EACH ROW
+EXECUTE FUNCTION actualizar_edad();
+-----------------------------------------------------------------------------------
+
+
+
+
+
 
 CREATE TABLE IF NOT EXISTS autenticacion (
     id SERIAL PRIMARY KEY,
@@ -44,10 +67,17 @@ CREATE TABLE IF NOT EXISTS autenticacion (
     Contrasenia VARCHAR(255) NOT NULL,
     fec_set DATE DEFAULT CURRENT_DATE,
     fec_cad DATE DEFAULT (CURRENT_DATE + INTERVAL '5 years'),
+    
+    -- Campos requeridos por Django
+    is_active BOOLEAN DEFAULT TRUE,
+    is_staff BOOLEAN DEFAULT FALSE,
+    is_superuser BOOLEAN DEFAULT FALSE,
+    last_login TIMESTAMP,
+
     FOREIGN KEY (Tutor_CI) REFERENCES Tutor(CI)
 );
 
-CREATE TABLE control (
+CREATE TABLE if not exists control_medico (
     ci INT NOT NULL,
     fecha DATE NOT NULL,
     edad SMALLINT NOT NULL,       
@@ -62,18 +92,18 @@ CREATE TABLE control (
     pas SMALLINT,        
     pad SMALLINT,
     PRIMARY KEY (ci, fecha),
-    FOREIGN KEY (ci) REFERENCES Niño(CI)
+    FOREIGN KEY (ci) REFERENCES nino(CI)
 );
 
--- Tabla Responsable (Tabla de unión para la relación N:M entre Tutor y Niño)
+-- Tabla Responsable (Tabla de unión para la relación N:M entre Tutor y nino)
 
 
 -- Constraints CHECK para fechas razonables (ejemplo básico)
 ALTER TABLE Tutor
 ADD CONSTRAINT CHK_Tutor_FecNac CHECK (Fec_Nac <= CURRENT_DATE);
 
-ALTER TABLE Niño
-ADD CONSTRAINT CHK_Niño_FecNac CHECK (Fec_Nac <= CURRENT_DATE);
+ALTER TABLE nino
+ADD CONSTRAINT CHK_nino_FecNac CHECK (Fec_Nac <= CURRENT_DATE);
 
 ALTER TABLE autenticacion
 ADD CONSTRAINT CHK_Contraseña_FecSet CHECK (fec_set <= CURRENT_TIMESTAMP);
@@ -103,19 +133,36 @@ VALUES
 ON CONFLICT (Tutor_CI) DO NOTHING;      
 
 
-----inserter 5 niños de prueba
+----inserter 5 ninos de prueba
 
-INSERT INTO Niño (CI, Nombre, Apellido, Fec_Nac, sexo, nacionalidad, TutorCI, TutorDosCI)
+INSERT INTO nino (CI, Nombre, Apellido, Fec_Nac, sexo, nacionalidad, TutorCI, TutorDosCI)
 VALUES
+  -- Los 5 originales
   (52345678, 'Martina', 'Suárez', '2020-04-15', 'F', 'Uruguaya', 23481930, 29837465),
   (58912345, 'Benjamín', 'López', '2018-11-07', 'M', 'Uruguaya', 31248795, NULL),
   (61234567, 'Sofía', 'Pereira', '2019-06-21', 'F', 'Uruguaya', 29837465, 35678921),
   (63456789, 'Thiago', 'Dias', '2017-02-03', 'M', 'Uruguaya', 28765432, NULL),
-  (65478901, 'Isabella', 'Fernández', '2022-09-29', 'F', 'Uruguaya', 35678921, 31248795)
+  (65478901, 'Isabella', 'Fernández', '2022-09-29', 'F', 'Uruguaya', 35678921, 31248795),
+
+  -- Hijos adicionales para que cada tutor tenga entre 2 y 5 niños
+  (70000001, 'Lucas', 'Suárez', '2021-06-10', 'M', 'Uruguaya', 23481930, NULL),
+  (70000002, 'Emma', 'Suárez', '2019-12-20', 'F', 'Uruguaya', 23481930, 29837465),
+  (70000003, 'Joaquín', 'Suárez', '2022-07-08', 'M', 'Uruguaya', 23481930, NULL),
+
+  (70000004, 'Valentina', 'Martínez', '2017-03-25', 'F', 'Uruguaya', 29837465, 35678921),
+  (70000005, 'Agustín', 'Martínez', '2020-08-09', 'M', 'Uruguaya', 29837465, NULL),
+
+  (70000006, 'Camila', 'Pereira', '2022-05-12', 'F', 'Uruguaya', 31248795, NULL),
+  (70000007, 'Santiago', 'Pereira', '2015-10-01', 'M', 'Uruguaya', 31248795, NULL),
+
+  (70000008, 'Bruno', 'Fernández', '2021-01-05', 'M', 'Uruguaya', 35678921, 28765432),
+  (70000009, 'Florencia', 'Fernández', '2018-04-21', 'F', 'Uruguaya', 35678921, NULL),
+
+  (70000010, 'Natalia', 'Pérez', '2020-11-19', 'F', 'Uruguaya', 28765432, NULL)
 ON CONFLICT (CI) DO NOTHING;
 
 
-INSERT INTO control (ci, fecha, edad, peso, talla, PC, PPL, Complemento, Hierro, Vitamina_D, cc, pas, pad) 
+INSERT INTO control_medico (ci, fecha, edad, peso, talla, PC, PPL, Complemento, Hierro, Vitamina_D, cc, pas, pad) 
 VALUES
 -- CI: 52345678
 (52345678, '2023-05-10', 37, 13.5, 92.0, TRUE, TRUE, TRUE, TRUE, TRUE, 48.0, 95, 60),

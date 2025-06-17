@@ -1,15 +1,16 @@
 
 from django.urls import path
-from .views import NiñoListCreateAPIView, obtener_nino_por_ci
+from .views import NinoListCreateAPIView, obtener_nino_por_ci
 from .views import TutorPostListCreateAPIView, obtener_tutor_por_ci
 from .views import AutenticacionAPIView, obtener_autenticacion_por_ci
 from .views import TutorPostListCreateAPIView, verificar_codigo_2fa
 from .views import login_tutor
 from .views import ControlByCIView
 from .views import CustomLoginWithJWTView
+from .views import hijos_del_tutor
 
 urlpatterns = [
-    path('nino/', NiñoListCreateAPIView.as_view(), name='nino-list-create'),
+    path('nino/', NinoListCreateAPIView.as_view(), name='nino-list-create'),
     path('nino/<int:ci>/', obtener_nino_por_ci, name='nino-get-by-ci'),
 
     path('tutor/', TutorPostListCreateAPIView.as_view(), name='tutor-list-create'),
@@ -26,4 +27,6 @@ urlpatterns = [
     path('control/<int:ci>/', ControlByCIView.as_view(), name='control_by_ci'),
 
     path("token/", CustomLoginWithJWTView.as_view(), name="custom_token"),
+    
+    path('hijos/', hijos_del_tutor, name='hijos_del_tutor')
 ]
