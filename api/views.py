@@ -214,6 +214,21 @@ def hijos_del_tutor(request):
     } for h in hijos]
 
     return Response(data)
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def datos_tutor(request):
+    tutor_ci = request.user.tutorci  # CI del usuario autenticado
+
+    # Buscar al tutor con ese CI
+    tutor = get_object_or_404(Tutor, CI=tutor_ci)
+
+    data = {
+        "full_name": f"{tutor.Nombre} {tutor.Apellido}",
+        "ci": tutor.CI
+    }
+
+    return Response(data)
     
 
 class CustomLoginWithJWTView(APIView):
