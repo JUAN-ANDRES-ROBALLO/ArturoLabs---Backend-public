@@ -9,6 +9,8 @@ from .views import ControlByCIView
 from .views import CustomLoginWithJWTView
 from .views import hijos_del_tutor
 from .views import datos_tutor
+from .views import datos_tutor_all
+from .views import hijos_datos_perfil
 
 urlpatterns = [
     path('nino/', NinoListCreateAPIView.as_view(), name='nino-list-create'),
@@ -31,5 +33,9 @@ urlpatterns = [
     
     path('hijos/', hijos_del_tutor, name='hijos_del_tutor'),
 
-    path('tutorDatos/', datos_tutor)
+    path('tutorDatos/', datos_tutor),
+
+    path('tutorDatosAll/', datos_tutor_all),
+
+    path('hijosTutor/', hijos_datos_perfil)
 ]

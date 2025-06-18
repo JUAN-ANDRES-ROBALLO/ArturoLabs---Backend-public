@@ -255,5 +255,41 @@ class CustomLoginWithJWTView(APIView):
         except Autenticacion.DoesNotExist:
             return Response({"message": "CI no encontrado"}, status=status.HTTP_404_NOT_FOUND)
 
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def datos_tutor_all(request):
+    tutor_ci = request.user.tutorci
+    tutor = get_object_or_404(Tutor, CI=tutor_ci)
 
+    data = {
+        "nombre": tutor.Nombre,
+        "apellido": tutor.Apellido,
+        "ci": tutor.CI,
+        "nacionalidad": tutor.nacionalidad,
+        "fec_nac": tutor.Fec_Nac.isoformat(),  # YYYY-MM-DD
+        "sexo": tutor.sexo,
+        "direccion": f"{tutor.Calle} {tutor.puerta}",
+        "localidad": tutor.localidad,
+        "email": tutor.email,
+        "telefono": tutor.Telefono
+    }
+
+    return Response(data)
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def hijos_datos_perfil(request):
+    tutor_ci = request.user.tutorci
+
+    hijos = Nino.objects.filter(Q(tutorci=tutor_ci) | Q(tutordosci=tutor_ci))
+
+    data = [{
+        "nombre": h.nombre,
+        "apellido": h.apellido,
+        "ci": h.ci,
+        "fecha_nac": h.fec_nac.strftime("%d/%m/%Y") if h.fec_nac else None,
+    } for h in hijos]
+
+    return Response(data)
 
