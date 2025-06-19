@@ -15,6 +15,7 @@ import glob
 class ParsearDesdeCI(APIView):
     def get(self, request):
         ci = request.query_params.get("ci")
+        tipo_solicitado = request.query_params.get("tipo") # puede ser: nino, embarazo, vacunas, control
         if not ci:
             return Response({"error": "CI requerida"}, status=400)
 
@@ -28,9 +29,15 @@ class ParsearDesdeCI(APIView):
             "vacunas": parse_vacunas,
         }
 
+        if tipo_solicitado and tipo_solicitado not in funciones:
+            return Response({"error": f"Tipo inválido: {tipo_solicitado}"}, status=400)
+
+        tipos_a_procesar = [tipo_solicitado] if tipo_solicitado else funciones.keys()
+
         resultados = {}
 
-        for tipo, parser_func in funciones.items():
+        for tipo in tipos_a_procesar:
+            parser_func = funciones[tipo]
             patron = os.path.join(base_path, f"{tipo}_{ci}_*.xml")
             archivos = glob.glob(patron)
             resultados[tipo] = []

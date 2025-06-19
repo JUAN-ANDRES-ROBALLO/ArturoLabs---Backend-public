@@ -12,6 +12,10 @@ class TutorPostSerializer(serializers.ModelSerializer):
         model = Tutor
         fields = '__all__'
 
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        return {key.lower(): value for key, value in data.items()}
+
 
 
 class AutenticacionSerializer(serializers.ModelSerializer):
