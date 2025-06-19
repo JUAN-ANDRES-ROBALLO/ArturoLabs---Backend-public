@@ -86,7 +86,7 @@ class Nino:
 
     def to_dict(self):
         return {
-            "id_ci_child": self._id_nino,
+            "id_nino": self._id_nino,
             "nombres": self._nombres,
             "apellidos": self._apellidos,
             "etnia_raza": self._etnia_raza,
