@@ -22,6 +22,7 @@ import json
 import matplotlib.pyplot as plt
 import io
 import base64
+import numpy as np
 
 
 class NinoListCreateAPIView(generics.ListCreateAPIView):
@@ -132,61 +133,74 @@ def login_tutor(request):
 class ControlByCIView(APIView):
     def get(self, request, ci, format=None):
         try:
-            # Retrieve all controls for the given CI
             controls = Control.objects.filter(ci=ci).order_by('fecha')
             if not controls.exists():
                 return Response({"message": "No data found for the given CI."}, status=status.HTTP_404_NOT_FOUND)
 
             serializer = ControlSerializer(controls, many=True)
 
-            # Prepare data for plotting
-            fechas = [control.fecha for control in controls]
             edades = []
             imc_values = []
 
             for control in controls:
                 try:
-                    edades.append(int(control.edad))
-                except ValueError:
-                    edades.append(0)
-
+                    edad_anios = float(control.edad) / 12
+                except (ValueError, TypeError):
+                    edad_anios = None
                 try:
                     peso = float(control.peso) if control.peso is not None else 0.0
                     talla_cm = float(control.talla) if control.talla is not None else 0.0
                     talla_m = talla_cm / 100
+                    imc = round(peso / (talla_m ** 2), 2) if talla_m else None
+                except (ValueError, TypeError, ZeroDivisionError):
+                    imc = None
 
-                    if talla_m != 0:
-                        imc_values.append(round(peso / (talla_m * talla_m), 2))
-                    else:
-                        imc_values.append(None)
-                except (ValueError, TypeError):
-                    imc_values.append(None)
+                if edad_anios is not None and imc is not None:
+                    edades.append(edad_anios)
+                    imc_values.append(imc)
 
-            # Filter out None values before plotting if necessary, 
-            # or ensure matplotlib can handle them
-            valid_data = [(e, i) for e, i in zip(edades, imc_values) if e is not None and i is not None]
-            if not valid_data:
+            if not edades or not imc_values:
                 return Response({"message": "No valid data for plotting IMC/Edad."}, status=status.HTTP_200_OK)
 
-            edades_plot, imc_values_plot = zip(*valid_data)
+            # Curvas de referencia (definir siempre antes de graficar)
+            edades_meses = np.arange(60, 181, 3)
+            edad_ref = edades_meses / 12  # Convertido a años
+            edad_ref = edad_ref[:40]
 
+            P3 = np.array([13, 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 14, 14.2, 14.4, 14.6, 14.8, 15, 15.2, 15.4, 15.6, 15.8, 16,
+                           16.2, 16.4, 16.6, 16.8, 17, 17.2, 17.4, 17.6, 17.8, 18, 18.2, 18.4, 18.6, 18.8, 19, 19.2, 19.4, 19.6, 19.8])
+            P15 = np.array([14, 14.1, 14.3, 14.4, 14.6, 14.8, 15, 15.2, 15.4, 15.6, 15.8, 16, 16.2, 16.4, 16.6, 16.8, 17, 17.2, 17.4, 17.6, 17.8,
+                            18, 18.2, 18.4, 18.6, 18.8, 19, 19.2, 19.4, 19.6, 19.8, 20, 20.2, 20.4, 20.6, 20.8, 21, 21.2, 21.4, 21.6])
+            P50 = np.array([15, 15.2, 15.4, 15.6, 15.8, 16, 16.2, 16.4, 16.6, 16.8, 17, 17.2, 17.4, 17.6, 17.8, 18, 18.2, 18.4, 18.6, 18.8, 19,
+                            19.2, 19.4, 19.6, 19.8, 20, 20.2, 20.4, 20.6, 20.8, 21, 21.2, 21.4, 21.6, 21.8, 22, 22.2, 22.4, 22.6, 22.8])
+            P85 = np.array([16.5, 16.7, 16.9, 17.1, 17.3, 17.5, 17.7, 17.9, 18.1, 18.3, 18.5, 18.7, 18.9, 19.1, 19.3, 19.5, 19.7, 19.9, 20.1, 20.3, 20.5,
+                            20.7, 20.9, 21.1, 21.3, 21.5, 21.7, 21.9, 22.1, 22.3, 22.5, 22.7, 22.9, 23.1, 23.3, 23.5, 23.7, 23.9, 24.1, 24.3])
+            P97 = np.array([18, 18.3, 18.6, 18.9, 19.2, 19.5, 19.8, 20.1, 20.4, 20.7, 21, 21.3, 21.6, 21.9, 22.2, 22.5, 22.8, 23.1, 23.4, 23.7, 24,
+                            24.3, 24.6, 24.9, 25.2, 25.5, 25.8, 26.1, 26.4, 26.7, 27, 27.3, 27.6, 27.9, 28.2, 28.5, 28.8, 29.1, 29.4, 29.7])
 
-            # Generate the plot
+            # Graficar curvas de referencia
             plt.figure(figsize=(10, 6))
-            plt.plot(edades_plot, imc_values_plot, marker='o', linestyle='-')
-            plt.title(f'IMC vs. Edad for CI: {ci}')
-            plt.xlabel('Edad')
-            plt.ylabel('IMC')
+            plt.plot(edad_ref, P3, 'r', label='P3')
+            plt.plot(edad_ref, P15, 'orange', label='P15')
+            plt.plot(edad_ref, P50, 'g', label='P50')
+            plt.plot(edad_ref, P85, 'orange', label='P85')
+            plt.plot(edad_ref, P97, 'r', label='P97')
+
+            # Graficar los puntos reales del paciente
+            plt.plot(edades, imc_values, 'bo-', label='Paciente')
+
+            plt.xlabel('Edad (años)')
+            plt.ylabel('IMC (kg/m²)')
+            plt.title(f'Curva de IMC - Paciente CI: {ci}')
             plt.grid(True)
+            plt.legend()
             plt.tight_layout()
 
-            # Save plot to a BytesIO object
             buffer = io.BytesIO()
             plt.savefig(buffer, format='jpg')
             buffer.seek(0)
-            plt.close() # Close the plot to free up memory
+            plt.close()
 
-            # Encode the image to base64
             image_base64 = base64.b64encode(buffer.getvalue()).decode('utf-8')
 
             return Response({
@@ -194,11 +208,9 @@ class ControlByCIView(APIView):
                 "imc_edad_graph": f"data:image/jpeg;base64,{image_base64}"
             }, status=status.HTTP_200_OK)
 
-        except Control.DoesNotExist:
-            return Response({"message": "Control not found."}, status=status.HTTP_404_NOT_FOUND)
         except Exception as e:
+            print("ERROR EN LA VIEW:", e)
             return Response({"message": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
-			
 
 
 @api_view(['GET'])
